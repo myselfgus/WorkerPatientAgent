@@ -1,0 +1,178 @@
+/* Gerado de tokens.json do design system NovoCOR (v1). Não editar à mão: scripts/gen-tokens.mjs. */
+
+@font-face { font-family: "DM Serif Display"; src: url("/fonts/DMSerifDisplay-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("/fonts/Nunito-latin.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/fonts/Lato-300-latin.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/fonts/Lato-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto Mono"; src: url("/fonts/RobotoMono-latin.woff2") format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --subtle-foreground: var(--muted-foreground);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --blur-glass: 24px;
+  --blur-glass-strong: 40px;
+  --blur-atmos: 64px;
+  --container-max: 1280px;
+  --content-4xl: 896px;
+  --content-3xl: 768px;
+  --measure: 672px;
+  --header-height: 81px;
+  --float-size: 48px;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-emphasis: "Urbanist", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --background: #ffffff;
+  --foreground: oklch(0.15 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.15 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: #ffffff;
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: #ffffff;
+  --surface-tint: #ffffff;
+  --muted-foreground: oklch(0.5 0 0);
+  --ink-soft: rgba(11, 11, 11, 0.7);
+  --hairline-strong: rgba(11, 11, 11, 0.3);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.15 0 0);
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.88 0 0);
+  --ring: oklch(0.15 0 0);
+  --destructive: #0a0a0a;
+  --destructive-foreground: oklch(0.985 0 0);
+  --whatsapp: #25d366;
+  --whatsapp-hover: #20ba5a;
+  --on-whatsapp: #ffffff;
+  --doctoralia: #00c3a5;
+  --doctoralia-hover: #00ab91;
+  --glass-ink: rgba(22, 22, 22, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.62);
+  --glass-highlight: rgba(255, 255, 255, 0.88);
+  --chip-inverse: rgba(26, 26, 26, 0.9);
+  --header-glass: #ffffffcc;
+  --np-bg: #f7f8fa;
+  --np-panel: #ffffff;
+  --np-fg: #1a1d24;
+  --np-muted: #5c6570;
+  --np-border: #e2e6ec;
+  --np-accent: #3b6fd4;
+  --np-accent-hover: #2f5bb0;
+  --np-accent-soft: #e8f0fc;
+  --spectrum-rose: #d4d4d8;
+  --spectrum-peach: #a1a1aa;
+  --spectrum-lime: #71717a;
+  --spectrum-sky: #52525b;
+  --surface: #ffffff;
+  --surface-sunken: #ffffff;
+  --border-strong: oklch(0.6 0 0);
+  --glass-fill: #ffffff99;
+  --glass-fill-strong: #ffffffd9;
+  --glass-stroke: #ffffffe6;
+  --glass-rim-lo: #0000000f;
+  --atmos-1: #f4f4f5;
+  --atmos-2: #ececee;
+  --atmos-3: #e4e4e7;
+  --spectrum-lilac: #3f3f46;
+  --iris-rose: #52525b;
+  --iris-peach: #71717a;
+  --iris-lime: #a1a1aa;
+  --iris-sky: #3f3f46;
+  --iris-lilac: #27272a;
+  --shadow-xs: 0 1px 2px rgba(26, 26, 26, 0.04);
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.05), 0 1px 3px -1px rgba(26, 26, 26, 0.05);
+  --shadow-card: 0 1px 2px rgba(26, 26, 26, 0.05), 0 2px 6px -1px rgba(26, 26, 26, 0.06);
+  --shadow-card-hover: 0 1px 2px rgba(26, 26, 26, 0.06), 0 4px 10px -2px rgba(26, 26, 26, 0.08);
+  --shadow-lg: 0 2px 4px rgba(26, 26, 26, 0.06), 0 6px 12px -4px rgba(26, 26, 26, 0.12);
+  --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.05), 0 3px 8px -2px rgba(0, 0, 0, 0.07);
+  --shadow-glass-hover: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 2px 4px rgba(0, 0, 0, 0.06), 0 6px 12px -3px rgba(0, 0, 0, 0.09);
+  --glass: inset 0 1px 0 #ffffffd9, 0 1px 2px #1a1a1a0f, 0 3px 8px -2px #1a1a1a1f;
+  --glass-hover: inset 0 1px 0 #ffffff, 0 2px 4px #1a1a1a14, 0 6px 14px -4px #1a1a1a29;
+  --lift: inset 0 1px 0 #ffffff29, 0 1px 2px #1a1a1a2e, 0 3px 6px -2px #1a1a1a40;
+  --lift-hover: inset 0 1px 0 #ffffff33, 0 2px 4px #1a1a1a33, 0 5px 10px -3px #1a1a1a4d;
+  --relief: -2px -2px 4px #ffffffb3, 2px 2px 5px #1a1a1a1a, inset 0 1px 0 #ffffffa6;
+  --sunken: inset 2px 2px 5px #1a1a1a24, inset -2px -2px 5px #ffffff;
+  --overlay: 0 1px 2px #1a1a1a1a, 0 12px 24px -8px #1a1a1a40;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #262626;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: oklch(0.1 0 0);
+    --foreground: oklch(0.98 0 0);
+    --card: oklch(0.12 0 0);
+    --card-foreground: oklch(0.98 0 0);
+    --primary: oklch(0.98 0 0);
+    --primary-foreground: oklch(0.1 0 0);
+    --secondary: oklch(0.2 0 0);
+    --secondary-foreground: oklch(0.98 0 0);
+    --muted: oklch(0.2 0 0);
+    --surface-tint: rgba(22, 22, 22, 0.3);
+    --muted-foreground: oklch(0.6 0 0);
+    --ink-soft: rgba(248, 248, 248, 0.7);
+    --hairline-strong: rgba(248, 248, 248, 0.3);
+    --accent: oklch(0.25 0 0);
+    --accent-foreground: oklch(0.98 0 0);
+    --border: oklch(0.25 0 0);
+    --input: oklch(0.25 0 0);
+    --ring: oklch(0.98 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.985 0 0);
+    --header-glass: rgba(3, 3, 3, 0.8);
+    --spectrum-rose: #e8a9ae;
+    --spectrum-peach: #f2c09a;
+    --spectrum-lime: #d9eca8;
+    --spectrum-sky: #a6d4f2;
+    --surface: oklch(0.14 0 0);
+    --surface-sunken: oklch(0.16 0 0);
+    --border-strong: oklch(0.48 0 0);
+    --glass-fill: #1c1c1ca6;
+    --glass-fill-strong: #1c1c1cd9;
+    --glass-stroke: #ffffff38;
+    --glass-rim-lo: #ffffff0f;
+    --atmos-1: #262626;
+    --atmos-2: #1c1c1c;
+    --atmos-3: #303030;
+    --spectrum-lilac: #d3c4f2;
+    --iris-rose: #e79aa6;
+    --iris-peach: #f0b07f;
+    --iris-lime: #bcd98a;
+    --iris-sky: #8cc6ec;
+    --iris-lilac: #bba6ec;
+    --glass: inset 0 1px 0 #ffffff33, inset 0 -14px 28px -18px #ffffff1f, 0 1px 2px #00000066, 0 12px 32px -8px #000000a6, 0 32px 72px -24px #000000bf;
+    --glass-hover: inset 0 1px 0 #ffffff4d, inset 0 -16px 30px -18px #ffffff29, 0 2px 4px #00000073, 0 16px 40px -10px #000000b3, 0 44px 90px -28px #000000cc;
+    --lift: inset 0 1px 0 #ffffff80, 0 1px 2px #00000066, 0 8px 20px -8px #000000b3;
+    --lift-hover: inset 0 1px 0 #ffffff99, 0 2px 4px #00000073, 0 14px 28px -10px #000000c7;
+    --relief: -3px -3px 8px #ffffff0a, 4px 5px 12px #00000073, inset 0 1px 0 #ffffff0d;
+    --sunken: inset 2px 2px 6px #00000066, inset -1px -1px 4px #ffffff0a;
+    --overlay: 0 1px 2px #00000066, 0 32px 72px -16px #000000b3, inset 0 1px 0 #ffffff1f;
+    --focus-ring: 0 0 0 2px #0a0a0a, 0 0 0 4px #f5f5f5;
+  }
+}

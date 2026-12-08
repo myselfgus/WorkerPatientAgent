@@ -1,0 +1,125 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wsk",
+  "main": "src/server.ts",
+  "account_id": "definido-na-implantacao",
+  "compatibility_date": "2026-09-29",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Sem workers.dev nem preview URLs: só o domínio abaixo.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // A cada 3 horas: o PatientAgent de cada pasta que teve arquivo novo confere a própria pasta (src/conferencia.ts).
+  "triggers": { "crons": ["23 */3 * * *"] },
+
+  "routes": [
+    {
+      "pattern": "ask.exemplo.dev",
+      "custom_domain": true
+    }
+  ],
+
+  // Traces de agente (turnos, modelo, ferramentas, tokens). Logs sem corpo de request.
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/agents/*", "/api/*"]
+  },
+
+  // Workers que guardam dados do mesmo paciente (chave = nome da pasta patients/<slug>/). Ver src/siblings.ts.
+  "services": [
+    { "binding": "WSM", "service": "wsm", "entrypoint": "WsmRPC" },
+    { "binding": "LCC", "service": "lcc", "entrypoint": "LccRPC" },
+    // wtm: WTM = RPC (transcribe, get); WTM_HTTP = rotas /api do wtm (lista de transcrições do paciente).
+    { "binding": "WTM", "service": "wtm", "entrypoint": "WtmRPC" },
+    { "binding": "WTM_HTTP", "service": "wtm" },
+    { "binding": "WLS", "service": "wls", "entrypoint": "WlsRPC" },
+    { "binding": "CLIENTES", "service": "dr-clientes", "entrypoint": "ClientesRPC" },
+    // Agenda e pagamento do paciente; tudo o que altera pede confirmação na conversa (src/agenda.ts).
+    { "binding": "AGENDA", "service": "dr-agenda", "entrypoint": "AgendaRPC" },
+    // Apotheca: a ferramenta prescrever manda o pedido ao PrescriberAgent e recebe a receita assinada.
+    { "binding": "APOTHECA", "service": "apotheca", "entrypoint": "ApothecaRpc" }
+  ],
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  // Browser Rendering: navegador em modo leitura e PDF dos documentos.
+  "browser": {
+    "binding": "BROWSER"
+  },
+
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "wai-bucket"
+    }
+  ],
+
+  "ai_search": [
+    {
+      "binding": "DOCS",
+      "instance_name": "wsk"
+    }
+  ],
+
+  // Memória própria (um perfil por paciente) + leitura da memória do mesmo paciente nos outros workers
+  // (perfil = slug em todos). O WSK só escreve em MEMORY.
+  "agent_memory": [
+    { "binding": "MEMORY", "namespace": "wsk-patients" },
+    { "binding": "WTM_MEMORY", "namespace": "wtm" },
+    { "binding": "WSM_MEMORY", "namespace": "wsm-patients" },
+    { "binding": "WLS_MEMORY", "namespace": "wls-patients" },
+    { "binding": "CLIENTES_MEMORY", "namespace": "dr-clientes" }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PatientAgent",
+        "class_name": "PatientAgent"
+      }
+    ]
+  },
+
+    "secrets_store_secrets": [
+    {
+      "binding": "GCP_SERVICE_ACCOUNT",
+      "store_id": "ceac8411b530490b9b473ad7de81f45b",
+      "secret_name": "GCP_SERVICE_ACCOUNT"
+    },
+    {
+      "binding": "GEMINI_API_KEY",
+      "store_id": "ceac8411b530490b9b473ad7de81f45b",
+      "secret_name": "GEMINI_API_KEY"
+    }
+  ],
+  // Gemini direto no Vertex AI, como no dr-doctor: mesmo endereço, mesma autenticação (GEMINI_API_KEY).
+  "vars": {
+    "GCP_PROJECT_ID": "zerozero44",
+    "GEMINI_API_BASE": "https://aiplatform.googleapis.com",
+    "GEMINI_MODEL": "gemini-4-neon",
+    "GEMINI_MODEL_RESERVA": "gemini-4-neon",
+    "APOTHECA_MEDICO": "CRM-SP-218133"
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PatientAgent"]
+    }
+  ]
+}

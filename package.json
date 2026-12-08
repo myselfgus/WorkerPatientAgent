@@ -1,0 +1,51 @@
+{
+  "name": "wsk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WSK — chat privado (Access, só o dono) que responde a partir do R2 wai-bucket via AI Search.",
+  "scripts": {
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json",
+    "test": "vitest run",
+    "build": "vite build",
+    "check": "npm run typecheck && npm test && npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.62.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.1",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.143.0"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.78",
+    "@ai-sdk/google": "^4.0.93",
+    "@ai-sdk/openai": "^4.0.91",
+    "@ai-sdk/react": "^4.0.125",
+    "@cloudflare/ai-chat": "^0.12.0",
+    "@cloudflare/puppeteer": "^1.4.0",
+    "@cloudflare/shell": "^0.4.3",
+    "@cloudflare/think": "^0.19.0",
+    "@tiptap/core": "^3.32.0",
+    "@tiptap/markdown": "^3.32.0",
+    "@tiptap/pm": "^3.32.0",
+    "@tiptap/react": "^3.32.0",
+    "@tiptap/starter-kit": "^3.32.0",
+    "agents": "^0.24.0",
+    "ai": "^7.0.122",
+    "docx": "^9.11.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.4.299",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-markdown": "^10.1.0",
+    "workers-ai-provider": "^4.0.0",
+    "zod": "^4.6.5"
+  }
+}

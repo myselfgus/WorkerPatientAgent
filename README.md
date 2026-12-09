@@ -1,13 +1,27 @@
 <p align="center">
-  <img src="docs/marca/usager.svg" alt="" width="96">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/voither-fina-escuro.svg">
+    <img src="docs/marca/voither-fina.svg" alt="Voither" width="240">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/utente-logo-escuro.svg">
+    <img src="docs/marca/utente-logo.svg" alt="Voither Utente" width="260">
+  </picture>
 </p>
 
 <h1 align="center">WSK · PatientAgent</h1>
 
 <p align="center">
-  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-6672a8?style=flat-square">
-  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Agents%20SDK%20%C2%B7%20Think-4f5a8a?style=flat-square">
-  <img alt="A2A" src="https://img.shields.io/badge/protocolo-A2A%20%C2%B7%20RPC-6672a8?style=flat-square">
+  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-3A58C3?style=flat-square">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Agents%20SDK%20%C2%B7%20Think-3A58C3?style=flat-square">
+  <img alt="A2A" src="https://img.shields.io/badge/protocolo-A2A%20%C2%B7%20RPC-3A58C3?style=flat-square">
+</p>
+
+<p align="center">
+  Parte do Voither Utente
 </p>
 
 ---
@@ -22,6 +36,7 @@ Este repositório é o worker `wsk` (Cloudflare Workers, TypeScript, interface e
 
 ## Sumário
 
+- [Na Voither](#na-voither)
 - [O que o PatientAgent faz](#o-que-o-patientagent-faz)
 - [Arquitetura](#arquitetura)
 - [Como uma pergunta é respondida](#como-uma-pergunta-é-respondida)
@@ -36,10 +51,64 @@ Este repositório é o worker `wsk` (Cloudflare Workers, TypeScript, interface e
 - [Pontos de acesso](#pontos-de-acesso)
 - [Ligações com a plataforma](#ligações-com-a-plataforma)
 - [Segurança e privacidade](#segurança-e-privacidade)
+- [Recursos e dados](#recursos-e-dados)
 - [Tecnologia](#tecnologia)
+- [Comandos](#comandos)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Testes](#testes)
+- [Sobre esta cópia pública](#sobre-esta-cópia-pública)
 - [Autoria](#autoria)
+
+## Na Voither
+
+A **Voither** é a plataforma. Cada módulo dela tem um nome, um ícone e uma cor. Este repositório (Worker `wsk`) faz parte do **Voither Utente**.
+
+| | Módulo | Papel | Cor | Código público |
+|---|---|---|---|---|
+| <img src="docs/marca/praticien.svg" alt="" height="22"> | Voither Praticien | médico | esmeralda `#00764F` | [StagePraticien](https://github.com/myselfgus/StagePraticien) |
+| <img src="docs/marca/utente.svg" alt="" height="22"> | **Voither Utente** | paciente | safira `#3A58C3` | [WorkerPatientAgent](https://github.com/myselfgus/WorkerPatientAgent) |
+| <img src="docs/marca/kalender.svg" alt="" height="22"> | Voither Kalender | agenda | água-marinha `#008399` | [StageSchedular](https://github.com/myselfgus/StageSchedular) |
+| <img src="docs/marca/ambiance.svg" alt="" height="22"> | Voither Ambiance | consulta | rubi `#AF283D` | [StageAmbiance](https://github.com/myselfgus/StageAmbiance), [WorkerScribeMeetings](https://github.com/myselfgus/WorkerScribeMeetings) |
+| <img src="docs/marca/sema.svg" alt="" height="22"> | Voither Sema | linguagem | ametista `#7945AB` | [StageSemiolex](https://github.com/myselfgus/StageSemiolex) |
+| <img src="docs/marca/apotheca.svg" alt="" height="22"> | Voither Apotheca | prescrição | topázio `#AB7306` | [apotheca](https://github.com/myselfgus/apotheca) |
+| <img src="docs/marca/ward.svg" alt="" height="22"> | Voither Ward | gestão | cornalina `#B64E10` | — |
+| <img src="docs/marca/polypress.svg" alt="" height="22"> | Voither Polypress | mídia | turmalina `#A8347F` | [WorkerMultimodalMedia](https://github.com/myselfgus/WorkerMultimodalMedia) |
+
+Infraestrutura comum aos módulos: [WorkerDevelopWorker](https://github.com/myselfgus/WorkerDevelopWorker), [UsersAccessEntrance](https://github.com/myselfgus/UsersAccessEntrance), [TrainingNewTrainees](https://github.com/myselfgus/TrainingNewTrainees), [LinguisticClinicalCorpus](https://github.com/myselfgus/LinguisticClinicalCorpus), [StageRTT](https://github.com/myselfgus/StageRTT), [StageMCP](https://github.com/myselfgus/StageMCP).
+
+### Com quem este serviço conversa
+
+```mermaid
+flowchart LR
+  n_wsk(["PatientAgent<br/>wsk"]):::utente
+  n_wsm["WSM<br/>wsm"]:::ambiance
+  n_lcc["LCC<br/>lcc"]
+  n_wtm["WTM<br/>wtm"]
+  n_wls["Voither Sema<br/>wls"]:::sema
+  n_dr_clientes["Voither Utente<br/>dr-clientes"]:::utente
+  n_dr_agenda["Voither Kalender<br/>dr-agenda"]:::kalender
+  n_apotheca["Voither Apotheca<br/>apotheca"]:::apotheca
+  n_dr_doctor["Voither Praticien<br/>dr-doctor"]:::praticien
+  n_wsk -->|"WsmRPC"| n_wsm
+  n_wsk -->|"LccRPC"| n_lcc
+  n_wsk -->|"WtmRPC · fetch"| n_wtm
+  n_wsk -->|"WlsRPC"| n_wls
+  n_wsk -->|"ClientesRPC"| n_dr_clientes
+  n_wsk -->|"AgendaRPC"| n_dr_agenda
+  n_wsk -->|"ApothecaRpc"| n_apotheca
+  n_dr_agenda -->|"WskRPC"| n_wsk
+  n_dr_doctor -->|"WskRPC"| n_wsk
+  n_apotheca -->|"WskRPC"| n_wsk
+  classDef praticien stroke:#00764F,stroke-width:2px
+  classDef utente stroke:#3A58C3,stroke-width:2px
+  classDef kalender stroke:#008399,stroke-width:2px
+  classDef ambiance stroke:#AF283D,stroke-width:2px
+  classDef sema stroke:#7945AB,stroke-width:2px
+  classDef apotheca stroke:#AB7306,stroke-width:2px
+  style n_wsk stroke-width:4px
+```
+
+As setas vêm das ligações de serviço declaradas no `wrangler.jsonc` deste repositório e dos outros repositórios públicos da Voither. O rótulo da seta é o ponto de entrada chamado (`fetch` quando a chamada é HTTP).
 
 ## O que o PatientAgent faz
 
@@ -73,11 +142,11 @@ flowchart LR
     busca[Busca geral<br/>AI Search]
   end
 
-  subgraph plataforma[Plataforma]
+  subgraph plataforma[Voither]
     wtm[WTM]
     wsm[WSM]
-    wls[Semiolex]
-    cl[Usager]
+    wls[Sema]
+    cl[Utente]
     ag[Agenda]
     lcc[LCC]
     apo[Apotheca]
@@ -157,7 +226,7 @@ O que vem da memória é tratado como **contexto a confirmar** nas consultas, e 
 | Consulta | `transcricao` | consulta e pede transcrição ao WTM |
 | | `documentacao` | consulta e pede a documentação da consulta ao WSM |
 | | `gravacoes_teleconsulta` | gravações que esperam a escolha da pasta |
-| | `painel_linguistico` | painel e leitura do caso, do Semiolex |
+| | `painel_linguistico` | painel e leitura do caso, do Sema |
 | Cadastro e agenda | `cadastro` | dados do cadastro |
 | | `agenda`, `pagamento_conferir` | horários e pagamentos |
 | | `agenda_alterar`, `pagamento_alterar` | mudanças, com aprovação |
@@ -359,13 +428,13 @@ Documentos salvos e anexos enviados pelo médico vão para a pasta do paciente. 
 |---|---|
 | [WTM](https://github.com/myselfgus/WorkerTranscribeMeeting) | transcrições |
 | [WSM](https://github.com/myselfgus/WorkerScribeMeetings) | documentação da consulta |
-| [Semiolex](https://github.com/myselfgus/StageSemiolex) | painel linguístico e leitura do caso |
-| [Usager](https://github.com/myselfgus/StageUsager) | cadastro e gravações pendentes |
+| [Sema](https://github.com/myselfgus/StageSemiolex) | painel linguístico e leitura do caso |
+| [Utente](https://github.com/myselfgus/StageUsager) | cadastro e gravações pendentes |
 | [Agenda](https://github.com/myselfgus/StageSchedular) | horários e pagamentos |
 | [LCC](https://github.com/myselfgus/LinguisticClinicalCorpus) | terminologia oficial |
 | [Apotheca](https://github.com/myselfgus/apotheca) | receitas e documentos assinados |
 
-Quem chama o WSK: o [Praticien](https://github.com/myselfgus/StagePraticien) (conversa com o agente e arquivos), o Usager (arquivos enviados e memória do paciente) e o Apotheca (dados para a receita).
+Quem chama o WSK: o [Praticien](https://github.com/myselfgus/StagePraticien) (conversa com o agente e arquivos), o Utente (arquivos enviados e memória do paciente) e o Apotheca (dados para a receita).
 
 ## Segurança e privacidade
 
@@ -380,6 +449,36 @@ Quem chama o WSK: o [Praticien](https://github.com/myselfgus/StagePraticien) (co
 
 Este repositório não contém dados de pacientes. Nomes e exemplos em testes são fictícios.
 
+## Recursos e dados
+
+Onde este Worker guarda dados e o que ele usa da Cloudflare, lido do `wrangler.jsonc`.
+
+```mermaid
+flowchart LR
+  W(["Worker<br/>wsk"])
+  W --- r1[("R2<br/>wai-bucket")]
+  W --- r2{{"Durable Object<br/>PatientAgent"}}
+  W --- r3["Workers AI"]
+  W --- r4["Agent Memory"]
+  W --- r5["AI Search"]
+  W --- r6["Browser Rendering"]
+  W --- r7["Secrets Store"]
+  W --- r8["Arquivos estáticos"]
+  W --- r9["Cron"]
+```
+
+| Recurso | Nome | Binding |
+|---|---|---|
+| R2 | `wai-bucket` | `BUCKET` |
+| Durable Object | `PatientAgent` | `PatientAgent` |
+| Workers AI | — | — |
+| Agent Memory | — | — |
+| AI Search | — | — |
+| Browser Rendering | — | — |
+| Secrets Store | — | — |
+| Arquivos estáticos | — | — |
+| Cron | — | — |
+
 ## Tecnologia
 
 | Camada | Escolha |
@@ -392,6 +491,19 @@ Este repositório não contém dados de pacientes. Nomes e exemplos em testes s�
 | Navegador | Browser Rendering |
 | Interface | React e Vite |
 | Rotina | Cron Triggers |
+
+## Comandos
+
+| Comando | O que roda |
+|---|---|
+| `npm run types` | `wrangler types` |
+| `npm run typecheck` | `tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json` |
+| `npm run test` | `vitest run` |
+| `npm run build` | `vite build` |
+| `npm run check` | `npm run typecheck && npm test && npm run build && wrangler deploy --dry-run` |
+| `npm run deploy` | `npm run build && wrangler deploy` |
+
+Nesta cópia, os endereços e identificadores do `wrangler.jsonc` são exemplos. Para publicar, é preciso trocar pelos da própria conta Cloudflare.
 
 ## Estrutura do repositório
 
@@ -406,7 +518,7 @@ src/
   patient-files.ts    leitura da pasta e seção do WSK na memória
   context.ts          escolha do contexto inicial
   files-api.ts        caminhos seguros
-  siblings.ts         ferramentas ligadas ao WTM, WSM, Semiolex e Usager
+  siblings.ts         ferramentas ligadas ao WTM, WSM, Sema e Utente
   agenda.ts           agenda e pagamento
   lcc.ts              terminologia
   browser.ts          leitura de páginas e PDF
@@ -420,8 +532,15 @@ test/                 testes
 
 Os testes cobrem o A2A, a conferência da pasta, os documentos e anexos, as rotas, as ligações com os outros serviços, a agenda, a leitura de páginas, os exportadores e o layout da interface. As regras da conferência e dos arquivos ficam em funções puras, testadas sem rede.
 
+## Sobre esta cópia pública
+
+- **Estado do código:** igual ao da fonte em 08/12/2026 (commit `c6d3de2` da fonte).
+- **O que muda em relação à fonte:** 8 arquivos, em que endereços e identificadores de implantação foram trocados por exemplos. Os outros arquivos de código são idênticos, um a um.
+- **O que não vem:** o histórico de commits, que fica na fonte.
+- **Uso:** público para leitura; todos os direitos reservados. Veja [LICENSE](LICENSE).
+
 ## Autoria
 
 Criado e mantido por **Gustavo Mendes e Silva** (IREAJE). Contato: doctor@drgustavomendes.com.
 
-<p align="center"><img src="docs/marca/usager.svg" alt="" width="28"><br><sub>WSK · PatientAgent</sub></p>
+<p align="center"><img src="docs/marca/utente.svg" alt="" width="28"><br><sub>WSK · PatientAgent</sub></p>
